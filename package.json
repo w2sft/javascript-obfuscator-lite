@@ -1,0 +1,97 @@
+{
+  "name": "javascript-obfuscator-lite",
+  "version": "1.0.4",
+  "description": "A lightweight, AST-based JavaScript obfuscator with a CLI, an API, Webpack/Rollup/Vite plugins, and opt-in source maps.",
+  "keywords": [
+    "javascript",
+    "obfuscator",
+    "obfuscation",
+    "code-protection",
+    "protect",
+    "ast",
+    "babel",
+    "cli",
+    "webpack",
+    "rollup",
+    "vite",
+    "bundler",
+    "plugin",
+    "source-map"
+  ],
+  "author": "Wang Yinzhen",
+  "license": "MIT",
+  "homepage": "https://js-obfuscator.github.io/",
+  "main": "lib/index.js",
+  "types": "lib/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./lib/index.d.ts",
+      "require": "./lib/index.js",
+      "default": "./lib/index.js"
+    },
+    "./webpack": {
+      "types": "./lib/plugins/webpack.d.ts",
+      "require": "./lib/plugins/webpack.js",
+      "default": "./lib/plugins/webpack.js"
+    },
+    "./rollup": {
+      "types": "./lib/plugins/rollup.d.ts",
+      "require": "./lib/plugins/rollup.js",
+      "default": "./lib/plugins/rollup.js"
+    },
+    "./vite": {
+      "types": "./lib/plugins/vite.d.ts",
+      "require": "./lib/plugins/vite.js",
+      "default": "./lib/plugins/vite.js"
+    },
+    "./package.json": "./package.json"
+  },
+  "typesVersions": {
+    "*": {
+      "webpack": [
+        "lib/plugins/webpack.d.ts"
+      ],
+      "rollup": [
+        "lib/plugins/rollup.d.ts"
+      ],
+      "vite": [
+        "lib/plugins/vite.d.ts"
+      ]
+    }
+  },
+  "bin": {
+    "javascript-obfuscator-lite": "bin/cli.js",
+    "jso-lite": "bin/cli.js"
+  },
+  "files": [
+    "bin",
+    "lib",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "test:smoke": "node test-support/smoke.js",
+    "test:watch": "node --test --watch",
+    "prepublishOnly": "npm test && npm run test:smoke"
+  },
+  "engines": {
+    "node": ">=12.0.0"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "sideEffects": false,
+  "dependencies": {
+    "@babel/generator": "^7.23.6",
+    "@babel/parser": "^7.23.9",
+    "@babel/traverse": "^7.23.9",
+    "@babel/types": "^7.23.9"
+  },
+  "devDependencies": {
+    "rollup": "^4.68.7",
+    "vite": "^6.4.6",
+    "webpack": "^5.113.0"
+  }
+}
